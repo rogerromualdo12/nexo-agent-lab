@@ -24,13 +24,18 @@ El modelo por defecto es local y determinístico. Puedes correr todo sin API key
 
 ## Arranque
 
+Los comandos van dentro del repo, no en la carpeta padre `agent`.
+
 ```bash
+cd repos/nexo-agent-lab
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 export PYTHONPATH=src
 uvicorn nexo.api.app:app --reload --port 8080
 ```
+
+Si `uvicorn` no está en el `PATH` del venv, usa `python -m uvicorn nexo.api.app:app --reload --port 8080`.
 
 Abre [http://127.0.0.1:8080](http://127.0.0.1:8080). Tokens de laboratorio:
 
